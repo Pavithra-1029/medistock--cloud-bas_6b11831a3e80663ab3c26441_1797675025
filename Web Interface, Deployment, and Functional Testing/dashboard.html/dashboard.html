@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStock | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>MediStock</h1>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('inventory') }}">Inventory</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <div class="welcome-section">
+            <h2>Welcome to MediStock</h2>
+            <p>Manage your medical inventory efficiently.</p>
+        </div>
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Medicines</h3>
+                <p>{{ total_medicines }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Stock</h3>
+                <p>{{ available_stock }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Low Stock</h3>
+                <p>{{ low_stock }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Expired Medicines</h3>
+                <p>{{ expired_medicines }}</p>
+            </div>
+
+        </section>
+
+        <section class="inventory-section">
+            <div class="section-heading">
+                <h2>Medicine Inventory</h2>
+                <a href="{{ url_for('add_medicine') }}" class="add-button">
+                    + Add Medicine
+                </a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine Name</th>
+                            <th>Batch Number</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Minimum Stock</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for medicine in medicines %}
+                        <tr>
+                            <td>{{ medicine.medicine_name }}</td>
+                            <td>{{ medicine.batch_number }}</td>
+                            <td>{{ medicine.quantity }}</td>
+                            <td>{{ medicine.expiry_date }}</td>
+                            <td>{{ medicine.minimum_stock }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No medicines available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 MediStock | Smart Healthcare Inventory
+    </footer>
+
+</body>
+</html>
